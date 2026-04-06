@@ -1,0 +1,57 @@
+---
+import '../../styles/global.css';
+
+// Here we define a simple array of placeholder films.
+// Later, you can easily replace this with actual data or a database.
+const films = [
+  { title: "The Silent Echo", year: "2023", description: "A brief synopsis of the first short film goes here." },
+  { title: "Urban Shadows", year: "2024", description: "A brief synopsis of the second short film goes here." },
+  { title: "Light in the Frame", year: "2025", description: "A brief synopsis of the third short film goes here." }
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Short Films | Director Portfolio</title>
+  </head>
+  <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen flex flex-col">
+    
+    <header class="w-full px-6 py-6 border-b border-zinc-800">
+      <nav class="max-w-5xl mx-auto flex justify-between items-center">
+        <a href="/en/" class="text-xl font-bold tracking-widest text-white">DIRECTOR PORTFOLIO</a>
+        <div class="flex items-center space-x-6 text-sm font-medium">
+          <a href="/en/" class="text-zinc-400 hover:text-zinc-100 transition-colors">Home</a>
+          <a href="/en/films" class="text-blue-400">Short Films</a>
+          <div class="h-4 w-px bg-zinc-700"></div>
+          <a href="/zh/films" class="text-zinc-500 hover:text-white transition-colors">中文</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-16 flex-grow w-full">
+      <h1 class="text-3xl font-bold mb-10 border-b border-zinc-800 pb-4">Selected Works</h1>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        
+        {films.map((film) => (
+          <div class="group cursor-pointer">
+            <div class="w-full aspect-video bg-zinc-900 rounded-lg flex items-center justify-center border border-zinc-800 group-hover:border-zinc-600 transition-colors relative overflow-hidden">
+              <span class="text-zinc-600 font-medium tracking-widest">[ VIDEO PLAYER RESERVED ]</span>
+            </div>
+            
+            <div class="mt-4">
+              <div class="flex justify-between items-baseline mb-1">
+                <h2 class="text-xl font-semibold text-zinc-100 group-hover:text-blue-400 transition-colors">{film.title}</h2>
+                <span class="text-sm text-zinc-500">{film.year}</span>
+              </div>
+              <p class="text-zinc-400 text-sm line-clamp-2">{film.description}</p>
+            </div>
+          </div>
+        ))}
+
+      </div>
+    </main>
+  </body>
+</html>
